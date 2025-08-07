@@ -1,15 +1,20 @@
 :root {
   color-scheme: light dark;
-  --bg: #121212;
-  --fg: #eaeaea;
-  --muted: #9aa0a6;
-  --accent: #4f8cff;
-  --key: #2a2a2a;
-  --key-op: #394867;
-  --key-fn: #3a3a3a;
-  --key-eq: #4f8cff;
-  --shadow: 0 10px 25px rgba(0,0,0,.35);
+  /* Spooky palette */
+  --bg: #0b0a10;            /* night sky */
+  --fg: #f5e6ff;            /* pale moonlight */
+  --muted: #b39ddb;         /* misty lavender */
+  --accent: #ff6b00;        /* pumpkin orange */
+  --accent-2: #7cffc4;      /* ecto green */
+  --key: #1a1325;           /* deep purple */
+  --key-op: #2a1b3d;        /* darker purple */
+  --key-fn: #151018;        /* near-black */
+  --key-eq: #ff6b00;        /* pumpkin orange */
+  --shadow: 0 12px 30px rgba(0,0,0,.45);
 }
+
+/* Optional spooky display font */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
 
 * { box-sizing: border-box; }
 
@@ -20,10 +25,19 @@ html, body {
 body {
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
-  background: radial-gradient(1200px 800px at 70% -100px, #1e1e1e 0%, var(--bg) 60%);
   color: var(--fg);
   display: grid;
   place-items: center;
+  /* Starry sky + moon + horizon fog */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(100px 100px at 80% 10%, rgba(255,255,255,0.15), rgba(255,255,255,0) 60%), /* moon glow */
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0) 70%),      /* star */
+    radial-gradient(1.5px 1.5px at 60% 20%, rgba(255,255,255,0.3), rgba(255,255,255,0) 70%),  /* star */
+    radial-gradient(1.5px 1.5px at 30% 70%, rgba(255,255,255,0.25), rgba(255,255,255,0) 70%), /* star */
+    radial-gradient(2px 2px at 75% 55%, rgba(255,255,255,0.28), rgba(255,255,255,0) 70%),     /* star */
+    linear-gradient(to bottom, rgba(124,255,196,0.05), rgba(0,0,0,0) 40%),                     /* faint ecto mist */
+    radial-gradient(1200px 800px at 70% -100px, #141120 0%, var(--bg) 60%);
 }
 
 .app {
@@ -33,10 +47,29 @@ body {
 .calc {
   display: grid;
   gap: 12px;
-  background: #181818;
+  background: linear-gradient(180deg, #151018, #120e19 60%, #0f0c14);
   padding: 16px;
   border-radius: 16px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(124,255,196,0.06) inset;
+  position: relative;
+}
+
+/* Subtle fog drifting over the calculator */
+.calc::after {
+  content: "";
+  position: absolute;
+  inset: -10% -20% auto -20%;
+  height: 60%;
+  background: radial-gradient(60% 40% at 50% 20%, rgba(124,255,196,0.06), rgba(124,255,196,0) 60%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: drift 18s linear infinite;
+}
+
+@keyframes drift {
+  0% { transform: translateX(-10%) translateY(0); opacity: .6; }
+  50% { transform: translateX(10%) translateY(2%); opacity: .35; }
+  100% { transform: translateX(-10%) translateY(0); opacity: .6; }
 }
 
 .display {
@@ -45,10 +78,12 @@ body {
   padding: 16px 12px;
   font-size: clamp(28px, 7vw, 44px);
   text-align: right;
-  background: #101010;
+  background: radial-gradient(80% 120% at 100% 0%, #0b0a10, #0a0910);
   border-radius: 12px;
   overflow: hidden;
   white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255,107,0,0.15) inset, 0 0 20px rgba(255,107,0,0.07) inset;
+  text-shadow: 0 0 6px rgba(124,255,196,0.25);
 }
 
 .keys {
@@ -66,33 +101,48 @@ body {
   padding: 16px;
   border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 2px 0 rgba(255,255,255,0.06) inset, 0 4px 10px rgba(0,0,0,.25);
-  transition: transform .05s ease, background .2s ease, box-shadow .2s ease;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.06) inset, 0 6px 14px rgba(0,0,0,.35), 0 0 0 0 rgba(255,107,0,0);
+  transition: transform .05s ease, background .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-.key:hover { filter: brightness(1.05); }
+.key:hover { filter: brightness(1.06) saturate(1.05); }
 .key:active { transform: translateY(1px); }
 .key:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.key.op { background: var(--key-op); }
-.key.fn { background: var(--key-fn); color: var(--muted); }
-.key.equals { background: var(--key-eq); }
+.key.op { background: linear-gradient(180deg, var(--key-op), #221531); }
+.key.fn { background: linear-gradient(180deg, var(--key-fn), #0f0b14); color: var(--muted); }
+.key.equals {
+  background: linear-gradient(180deg, #ff7e26, var(--key-eq));
+  color: #1a0b00;
+  text-shadow: 0 0 10px rgba(255,126,38,0.45);
+  box-shadow: 0 2px 0 rgba(255,255,255,0.08) inset, 0 0 24px rgba(255,126,38,0.35);
+}
+.key.equals:hover {
+  box-shadow: 0 2px 0 rgba(255,255,255,0.08) inset, 0 0 32px rgba(255,126,38,0.5), 0 6px 14px rgba(0,0,0,.35);
+}
 
 .zero { grid-column: span 2; }
 
+/* Light scheme still spooky, but higher contrast */
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f4f7fb;
-    --fg: #1a1a1a;
-    --muted: #5f6368;
+    --bg: #f6f2ff;
+    --fg: #1a1023;
+    --muted: #5f4b8b;
     --key: #ffffff;
-    --key-op: #f0f4ff;
-    --key-fn: #f3f3f3;
-    --key-eq: #2f6edf;
-    --shadow: 0 10px 25px rgba(0,0,0,.08);
+    --key-op: #f3eaff;
+    --key-fn: #f2ecff;
+    --key-eq: #ff6b00;
+    --shadow: 0 10px 25px rgba(89,49,120,.12);
+  }
+  body {
+    background-image:
+      radial-gradient(80px 80px at 80% 10%, rgba(0,0,0,0.07), rgba(0,0,0,0) 60%),
+      linear-gradient(to bottom, rgba(255,107,0,0.05), rgba(0,0,0,0) 40%),
+      radial-gradient(1200px 800px at 70% -100px, #efe7ff 0%, var(--bg) 60%);
   }
   .calc { background: #ffffff; }
-  .display { background: #f7f9fc; }
+  .display { background: #f7f1ff; color: #1a1023; text-shadow: none; }
 }
