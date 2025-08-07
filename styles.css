@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  --bg: #121212;
+  --fg: #eaeaea;
+  --muted: #9aa0a6;
+  --accent: #4f8cff;
+  --key: #2a2a2a;
+  --key-op: #394867;
+  --key-fn: #3a3a3a;
+  --key-eq: #4f8cff;
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+  background: radial-gradient(1200px 800px at 70% -100px, #1e1e1e 0%, var(--bg) 60%);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+}
+
+.app {
+  width: min(92vw, 420px);
+}
+
+.calc {
+  display: grid;
+  gap: 12px;
+  background: #181818;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.display {
+  width: 100%;
+  min-height: 88px;
+  padding: 16px 12px;
+  font-size: clamp(28px, 7vw, 44px);
+  text-align: right;
+  background: #101010;
+  border-radius: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  appearance: none;
+  border: none;
+  background: var(--key);
+  color: var(--fg);
+  font-size: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.06) inset, 0 4px 10px rgba(0,0,0,.25);
+  transition: transform .05s ease, background .2s ease, box-shadow .2s ease;
+}
+.key:hover { filter: brightness(1.05); }
+.key:active { transform: translateY(1px); }
+.key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.key.op { background: var(--key-op); }
+.key.fn { background: var(--key-fn); color: var(--muted); }
+.key.equals { background: var(--key-eq); }
+
+.zero { grid-column: span 2; }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f7fb;
+    --fg: #1a1a1a;
+    --muted: #5f6368;
+    --key: #ffffff;
+    --key-op: #f0f4ff;
+    --key-fn: #f3f3f3;
+    --key-eq: #2f6edf;
+    --shadow: 0 10px 25px rgba(0,0,0,.08);
+  }
+  .calc { background: #ffffff; }
+  .display { background: #f7f9fc; }
+}
